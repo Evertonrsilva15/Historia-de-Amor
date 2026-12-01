@@ -17,13 +17,13 @@ function setTheme(theme) {
   themeButton.setAttribute('aria-label', label);
   themeButton.title = label;
   document.querySelector('#theme-icon').innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1b131c' : '#fcf3f0';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#24161d' : '#fbf3ed';
 }
-try { setTheme(localStorage.getItem('julia-editorial-theme') === 'light' ? 'light' : 'dark'); } catch { setTheme('dark'); }
+try { setTheme(localStorage.getItem('julia-caderno-teste-theme') === 'light' ? 'light' : 'dark'); } catch { setTheme('dark'); }
 themeButton.addEventListener('click', () => {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
   setTheme(next);
-  try { localStorage.setItem('julia-editorial-theme', next); } catch { /* A aparência continua funcionando sem armazenamento. */ }
+  try { localStorage.setItem('julia-caderno-teste-theme', next); } catch { /* A aparência continua funcionando sem armazenamento. */ }
 });
 const start = new Date(2026, 6, 3);
 function calendarTime(now) {
@@ -59,7 +59,7 @@ if ('IntersectionObserver' in window) {
   root.classList.add('motion-ready');
   const links = [...document.querySelectorAll('nav a')];
   const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) links.forEach(link => link.classList.toggle('active', link.hash === '#' + entry.target.id));
+    if (entry.isIntersecting) links.forEach(link => { const active = link.hash === '#' + entry.target.id; link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
   }), { rootMargin: '-10% 0px -50% 0px' });
   document.querySelectorAll('#tempo,#lembrancas,#carta').forEach(el => navObserver.observe(el));
 }
@@ -77,7 +77,7 @@ moreButton.addEventListener('click', () => {
   const expanded = moreButton.getAttribute('aria-expanded') !== 'true';
   document.querySelectorAll('.extra').forEach(el => { el.hidden = !expanded; if (expanded) el.classList.add('in-view'); });
   moreButton.setAttribute('aria-expanded', String(expanded));
-  moreButton.innerHTML = expanded ? 'Deixar só as primeiras ' + icon('up') : 'Mais um pouco de nós ' + icon('down');
+  moreButton.innerHTML = expanded ? 'Ver só as primeiras' : 'Continuar o álbum';
   if (!expanded) document.querySelector('#lembrancas').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   requestAnimationFrame(updateProgress);
 });
@@ -153,7 +153,7 @@ lightbox.addEventListener('touchend', event => {
   touchX = null;
 }, { passive: true });
 document.querySelector('#letter').addEventListener('toggle', event => {
-  event.target.querySelector('.letter-action').innerHTML = (event.target.open ? 'Guardar minha carta ' : 'Abrir minha carta ') + icon('diagonal');
+  event.target.querySelector('.letter-action').innerHTML = event.target.open ? 'Guardar minha carta' : 'Abrir minha carta';
   requestAnimationFrame(updateProgress);
 });
 

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#24161d">
+<title>Página não encontrada — Caderno de nós</title>
+<style>
+:root{color-scheme:dark;--bg:#24161d;--card:#33212a;--ink:#fff2ec;--muted:#dcc2cd;--accent:#f0b8c2;--button:#edbac6;--button-ink:#492637;--line:#725160}
+:root[data-theme=light]{color-scheme:light;--bg:#fbf3ed;--card:#f0e1dd;--ink:#452a37;--muted:#70505f;--accent:#8b3f58;--button:#8b3f58;--button-ink:#fff5ef;--line:#c8a4af}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(ellipse at 50% 0%,var(--card),transparent 70%),var(--bg);color:var(--ink);font:1rem/1.75 'Segoe UI',Arial,sans-serif}main{width:min(100%,35rem);padding:clamp(1.5rem,6vw,3.5rem);border:1px solid color-mix(in srgb,var(--line) 50%,transparent);border-radius:2rem;background:var(--card);text-align:center;box-shadow:0 1.5rem 5rem #11060c22}.heart{width:3.5rem;height:3.5rem;color:var(--accent);margin:0 auto 1.5rem;display:block}.label{font-size:.875rem;color:var(--accent);margin:0 0 1rem}h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.2;letter-spacing:-.035em;margin:0 0 1.25rem;font-weight:650}p{color:var(--muted);margin:0 auto;max-width:37ch}.home{display:inline-flex;align-items:center;justify-content:center;margin-top:2rem;padding:.85rem 1.5rem;border-radius:2rem;background:var(--button);color:var(--button-ink);text-decoration:none;font-weight:600;line-height:1.5;transition:transform .2s,filter .2s}.home:hover{transform:translateY(-2px);filter:brightness(1.05)}.home:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.signature{font-size:.875rem;margin-top:2rem;color:var(--accent)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-error-page="404">
+<main>
+<svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<p class="label">404 · Página não encontrada</p>
+<h1>Essa página não está aqui.</h1>
+<p>O link pode estar incompleto ou ter mudado. Nossas lembranças continuam no mesmo lugar.</p>
+<a class="home" id="home" href="https://evertonrsilva15.github.io/Historia-de-Amor/">Voltar às nossas lembranças</a>
+<p class="signature">Everton &amp; Júlia ♡</p>
+</main>
+<script>
+try { if(localStorage.getItem('julia-caderno-teste-theme')==='light')document.documentElement.dataset.theme='light'; } catch {}
+if(location.protocol==='file:')document.getElementById('home').href='./index.html';
+</script>
+</body>
+</html>
